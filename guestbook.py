@@ -1,3 +1,4 @@
+import utils.session
 import cgi
 from google.appengine.api import users
 import webapp2
@@ -23,7 +24,7 @@ class Guestbook(webapp2.RequestHandler):
         self.response.write(cgi.escape(self.request.get('content')))
         self.response.write('</pre></body></html>')
 
-application = webapp2.WSGIApplication([
+app = webapp2.WSGIApplication([
     ('/', MainPage),
     ('/sign', Guestbook),
 ], debug=True)
