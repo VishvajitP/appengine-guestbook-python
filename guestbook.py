@@ -1,4 +1,5 @@
 # [START imports]
+import utils.session
 import os
 import urllib
 
@@ -99,7 +100,7 @@ class Guestbook(webapp2.RequestHandler):
         self.redirect('/?' + urllib.urlencode(query_params))
 
 
-application = webapp2.WSGIApplication([
+app = webapp2.WSGIApplication([
     ('/', MainPage),
     ('/sign', Guestbook),
 ], debug=True)
