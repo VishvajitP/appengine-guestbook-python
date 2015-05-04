@@ -1,3 +1,4 @@
+import utils.session
 from google.appengine.api import users
 
 import webapp2
@@ -13,7 +14,7 @@ class MainPage(webapp2.RequestHandler):
 
         # [START if_user]
         if user:
-            self.response.headers['Content-Type'] = 'text/plain'
+            self.response.headers['Content-Type'] = 'text/html; charset=utf-8'
             self.response.write('Hello, ' + user.nickname())
         # [END if_user]
         # [START if_not_user]
